@@ -84,5 +84,4 @@ Type: CodeView
 ## Related Links
 
 - [Sentry .NET Issue #4427](https://github.com/getsentry/sentry-dotnet/issues/4427)
-- [System.Reflection.Metadata Documentation](https://docs.microsoft.com/en-us/dotnet/api/system.reflection.metadata)
-- [PE File Format](https://docs.microsoft.com/en-us/windows/win32/debug/pe-format)
+- [CodeView Entries](https://github.com/dotnet/runtime/blob/main/docs/design/specs/PE-COFF.md#codeview-debug-directory-entry-type-2)
