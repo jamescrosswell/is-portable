@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PeReaderApp", "PeReaderApp\PeReaderApp.csproj", "{E0FD7D87-A072-44CF-A87D-9F0E8281CA21}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiTestApp", "MauiTestApp\MauiTestApp.csproj", "{F11F5E0B-5FDB-43FD-9719-B2715FE04F53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Maui8TestApp", "Maui8TestApp\Maui8TestApp.csproj", "{3BF97B0F-6BC3-4A33-A1BB-1E9803952BB7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{E0FD7D87-A072-44CF-A87D-9F0E8281CA21}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E0FD7D87-A072-44CF-A87D-9F0E8281CA21}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E0FD7D87-A072-44CF-A87D-9F0E8281CA21}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F11F5E0B-5FDB-43FD-9719-B2715FE04F53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F11F5E0B-5FDB-43FD-9719-B2715FE04F53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F11F5E0B-5FDB-43FD-9719-B2715FE04F53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F11F5E0B-5FDB-43FD-9719-B2715FE04F53}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3BF97B0F-6BC3-4A33-A1BB-1E9803952BB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3BF97B0F-6BC3-4A33-A1BB-1E9803952BB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3BF97B0F-6BC3-4A33-A1BB-1E9803952BB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3BF97B0F-6BC3-4A33-A1BB-1E9803952BB7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

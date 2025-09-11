@@ -10,18 +10,30 @@ class Program
         // Path to the compiled MAUI app DLL
         var baseDir = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
         var solutionDir = Path.GetFullPath(Path.Combine(baseDir!, "../../../../"));
-        var binFile = Path.Combine(solutionDir, "MauiTestApp/bin/Release/net9.0-ios/iossimulator-arm64/MauiTestApp.dll");
-        var objBase = Path.Combine(solutionDir, "MauiTestApp/obj/Release/net9.0-ios/iossimulator-arm64/MauiTestApp.dll");
-        var objStripped = Path.Combine(solutionDir, "MauiTestApp/obj/Release/net9.0-ios/iossimulator-arm64/stripped/MauiTestApp.dll");
-        
-        DescribeAssembly(nameof(binFile), binFile);
-        DescribeAssembly(nameof(objBase), objBase);
-        DescribeAssembly(nameof(objStripped), objStripped);
+
+        foreach (var app in GetApps())
+        {
+            var binFile = Path.Combine(solutionDir, $"{app.Name}/bin/Release/{app.Tfm}/iossimulator-arm64/{app.Name}.dll");
+            var objDir = Path.Combine(solutionDir, $"{app.Name}/obj/Release/{app.Tfm}/iossimulator-arm64");
+            var objBase = Path.Combine(solutionDir, $"{objDir}/{app.Name}.dll");
+            var objStripped = Path.Combine(solutionDir, $"{objDir}/stripped/{app.Name}.dll");
+
+            var prefix = $"{app.Tfm}_";
+            DescribeAssembly(prefix + nameof(binFile), binFile);
+            // DescribeAssembly(prefix + nameof(objBase), objBase);
+            DescribeAssembly(prefix + nameof(objStripped), objStripped);
+        }
+
+        AppInfo[] GetApps() => [
+            new AppInfo("MauiTestApp", "net9.0-ios"), 
+            new AppInfo("Maui8TestApp", "net8.0-ios")
+        ];
     }
+
+    private record AppInfo(string Name, string Tfm);
 
     private static void DescribeAssembly(string label, string assemblyPath)
     {
-        Console.WriteLine(label);
         Console.WriteLine("=============================");
         
         if (!File.Exists(assemblyPath))
@@ -43,23 +55,18 @@ class Program
 
             var debugDirectory = peReader.ReadDebugDirectory();
             
-            Console.WriteLine($"Found {debugDirectory.Length} debug directory entries:");
-            Console.WriteLine();
-
             foreach (var entry in debugDirectory.Where(entry => entry.Type == DebugDirectoryEntryType.CodeView))
             {
                 var codeView = peReader.ReadCodeViewDebugDirectoryData(entry);
-                Console.WriteLine($"Type: {entry.Type}");
-                Console.WriteLine($"    IsPortableCodeView: {entry.IsPortableCodeView}");
-                Console.WriteLine($"    Guid:  {codeView.Guid}");
-                Console.WriteLine($"    Stamp: {entry.Stamp:x8}");
-                Console.WriteLine($"    Age:   {codeView.Age}");
+                Console.WriteLine($"{label}-IsPortableCodeView: {entry.IsPortableCodeView}");
+                Console.WriteLine($"{label}-Guid:  {codeView.Guid}");
+                Console.WriteLine($"{label}-Stamp: {entry.Stamp:x8}");
+                Console.WriteLine($"{label}-Age:   {codeView.Age}");
             }
         }
         catch (Exception ex)
         {
             Console.WriteLine($"Error reading PE file: {ex.Message}");
         }
-        Console.WriteLine();
     }
 }
