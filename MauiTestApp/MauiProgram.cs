@@ -9,6 +9,15 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+			// Add this section anywhere on the builder:
+			.UseSentry(options =>
+			{
+				// The DSN is the only required setting.
+				#error Replace the following DSN with your own.
+				options.Dsn = "<DSN>";
+				options.Debug = true;
+				options.SendDefaultPii = true;
+			})
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");

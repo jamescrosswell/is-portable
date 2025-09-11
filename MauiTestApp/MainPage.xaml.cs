@@ -18,6 +18,13 @@ public partial class MainPage : ContentPage
 		else
 			CounterBtn.Text = $"Clicked {count} times";
 
-		SemanticScreenReader.Announce(CounterBtn.Text);
+		try
+		{
+			throw new NotImplementedException("testing 1, 2, 3...");
+		}
+		catch (Exception ex)
+		{
+			SentrySdk.CaptureException(ex);
+		}
 	}
 }
